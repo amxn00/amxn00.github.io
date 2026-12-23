@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aman Kumar, AI student and web developer</title>
+<meta name="claude:search" content="Animated portfolio of Aman Kumar, a first-year B.Tech Artificial Intelligence student. It shows projects, skills, education and contact links, with an interactive particle network and scroll effects.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ff;--card:#fff;--ink:#17143a;--mute:#55527a;--a:#5436e8;--b:#d1337a;--line:#d5d8f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100c2b;--card:#1b1642;--ink:#f1efff;--mute:#b4afdc;--a:#9d8aff;--b:#ff7ab4;--line:#322b6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100c2b;--card:#1b1642;--ink:#f1efff;--mute:#b4afdc;--a:#9d8aff;--b:#ff7ab4;--line:#322b6b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
+a{color:var(--a)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
+.hero{min-height:92vh;position:relative;display:flex;align-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.wrap{width:min(1040px,100% - 40px);margin:auto;position:relative}
+h1{font-size:clamp(3.6rem,13vw,9rem);font-weight:800;letter-spacing:-.03em}
+h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(12deg)}}
+.role{font-size:clamp(1.2rem,3vw,1.7rem);min-height:1.8em;margin:18px 0 8px;color:var(--b);font-weight:600}
+.role::after{content:'|';animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--mute)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:13px 24px;border-radius:40px;border:2px solid var(--a);text-decoration:none;font-weight:600;transition:transform .25s,box-shadow .25s}
+.btn.fill{background:var(--a);color:var(--bg)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px -10px var(--a)}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:move 22s linear infinite;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+.marq:hover div{animation-play-state:paused}
+.marq span{margin-right:48px}
+@keyframes move{to{transform:translateX(-50%)}}
+section{padding:90px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;transition:transform .2s,border-color .3s;background-image:radial-gradient(300px at var(--x,-300px) var(--y,-300px),color-mix(in srgb,var(--a) 20%,transparent),transparent)}
+.card:hover{border-color:var(--a)}
+.main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;align-items:center}
+h3{font-size:1.6rem;margin-bottom:10px}
+.chat{display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.chat p{padding:10px 15px;border-radius:16px;background:var(--bg);align-self:flex-start;animation:pop 9s infinite both}
+.chat p:nth-child(odd){align-self:flex-end;background:var(--a);color:var(--bg)}
+.chat p:nth-child(2){animation-delay:1s}.chat p:nth-child(3){animation-delay:2.2s}.chat p:nth-child(4){animation-delay:3.2s}
+.chat small{color:var(--mute)}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9)}6%,90%{opacity:1;transform:none}100%{opacity:0}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 20px;transition:.3s}
+.chips span:hover{background:var(--b);color:var(--bg);transform:rotate(-4deg) scale(1.08)}
+.time{border-left:3px solid var(--a);padding-left:24px}
+.time div{margin-bottom:24px}
+.time p{color:var(--mute)}
+footer{padding:100px 0 60px;text-align:center}
+footer .btns{justify-content:center}
+.js .rv{opacity:0;transform:perspective(800px) rotateX(12deg) translateY(50px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.marq div{white-space:normal}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1 id="name">Aman Kumar</h1>
+<p class="role" id="role">AI student</p>
+<p class="lead">First-year B.Tech Artificial Intelligence student at K.R. Mangalam University, looking for an internship where I can contribute, learn from experienced teams and grow through hands-on work.</p>
+<div class="btns"><a class="btn fill" href="#work">See my projects</a><a class="btn" href="mailto:aamnku1t077b@gmail.com">Email me</a></div>
+</div>
+</header>
+<div class="marq" aria-hidden="true"><div id="mq"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI-assisted development</span></div></div>
+
+<main class="wrap">
+<section id="work">
+<h2 class="rv">Projects</h2>
+<article class="card rv">
+<div class="main">
+<div><h3>ShopLedger AI</h3><p>I contributed to a functional prototype that helps local shopkeepers record and retrieve bills, stock, loan payments and customer credit (udhaar). An AI assistant answers shop questions and surfaces stored information. Our team presented it to judges.</p></div>
+<div class="chat"><p>Who has udhaar pending?</p><p>Here are the customers with unpaid credit.</p><p>What is low in stock?</p><p>Showing items that need restocking.</p><small>Illustrative conversation, not a live demo</small></div>
+</div>
+</article>
+<article class="card rv" style="margin-top:24px"><h3>College website</h3><p>Created a website for the college using AI-assisted development tools, learning how to structure pages, organise content and turn requirements into a web experience.</p></article>
+</section>
+
+<section>
+<h2 class="rv">Skills and interests</h2>
+<div class="chips rv"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI/ML</span><span>Frontend development</span><span>Full-stack development</span></div>
+</section>
+
+<section>
+<h2 class="rv">Education</h2>
+<div class="time rv">
+<div><h3>B.Tech, Artificial Intelligence</h3><p>K.R. Mangalam University, 2026 to 2030 (expected)</p></div>
+<div><h3>Advanced AI/ML course</h3><p>In progress, expected December 2026</p></div>
+<div><h3>Class XII</h3><p>Railway School, Sini, 2026</p></div>
+<div><h3>Class X</h3><p>Chinmaya Vidyalaya, Jamshedpur</p></div>
+</div>
+</section>
+
+<footer class="rv">
+<h2>Let’s work together</h2>
+<p>Open to remote and on-site internships in AI/ML, frontend, full-stack and prompt engineering. Based in Gurugram, India.</p>
+<div class="btns"><a class="btn fill" href="mailto:aamnku1t077b@gmail.com">aamnku1t077b@gmail.com</a><a class="btn" href="https://linkedin.com/in/amankumar05102007" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/amxn00" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#mq').innerHTML+=$('#mq').innerHTML;
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.transform=`scaleX(${scrollY/(d.scrollHeight-innerHeight)})`},{passive:true});
+$('#name').setAttribute('aria-label','Aman Kumar');
+let i=0;
+$('#name').innerHTML=['Aman','Kumar'].map(w=>'<span style="display:block;animation:none">'+[...w].map(c=>`<span aria-hidden="true" style="animation-delay:${i++*.08}s">${c}</span>`).join('')+'</span>').join('');
+const roles=['AI student','Frontend developer in the making','Prompt engineering enthusiast','Open to internships'];
+if(!still){let r=0,n=0,dir=1;(function type(){const t=roles[r];n+=dir;$('#role').textContent=t.slice(0,n);let wait=dir>0?70:35;if(n===t.length){dir=-1;wait=1500}else if(n===0){dir=1;r=(r+1)%roles.length}setTimeout(type,wait)})()}
+document.querySelectorAll('.card').forEach(c=>{
+  c.onpointermove=e=>{if(still||e.pointerType!=='mouse')return;const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`perspective(900px) rotateY(${(x/b.width-.5)*5}deg) rotateX(${(.5-y/b.height)*5}deg)`};
+  c.onpointerleave=()=>{c.style.transform='';c.style.setProperty('--x','-300px')};
+});
+const cv=$('#net'),g=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(80,W/13|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}));if(still)draw()}
+function line(a,b,max){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<max){g.globalAlpha=(1-d/max)*.6;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+function draw(){const s=getComputedStyle(document.documentElement);g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle=s.getPropertyValue('--a');
+  P.forEach((p,k)=>{if(!still){p.x+=p.u;p.y+=p.v;if(p.x<0||p.x>W)p.u*=-1;if(p.y<0||p.y>H)p.v*=-1}g.globalAlpha=.6;g.beginPath();g.arc(p.x,p.y,2.2,0,7);g.fill();for(let j=k+1;j<P.length;j++)line(p,P[j],110);line(p,m,180)});
+  if(!still)requestAnimationFrame(draw)}
+cv.parentElement.onpointermove=e=>{const b=cv.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top}};
+cv.parentElement.onpointerleave=()=>m={x:-999,y:-999};
+addEventListener('resize',()=>{if(cv.clientWidth!==W)size()});
+size();if(!still)draw();
+</script>
+</body>
+</html>
