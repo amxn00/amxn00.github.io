@@ -30,6 +30,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .wrap{width:min(1040px,100% - 40px);margin:auto;position:relative}
 h1{font-size:clamp(3.6rem,13vw,9rem);font-weight:800;letter-spacing:-.03em}
 h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(24px,5vw,70px)}
+.hero-copy{position:relative;z-index:1}
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center;perspective:1000px;isolation:isolate}
+.orbit-core{width:clamp(190px,23vw,290px);aspect-ratio:1;border-radius:34% 66% 58% 42% / 42% 38% 62% 58%;background:radial-gradient(circle at 28% 24%,#fff 0 3%,#b9aaff 8%,#7958f5 28%,#4020a8 58%,#171044 82%);box-shadow:inset -22px -28px 55px #10072e99,inset 12px 12px 32px #ffffff66,0 35px 90px #5436e866;transform:rotateX(18deg) rotateY(-22deg);animation:orbMorph 9s ease-in-out infinite,orbFloat 6s ease-in-out infinite;position:relative}
+.orbit-core:before,.orbit-core:after{content:"";position:absolute;inset:13%;border:1px solid #ffffff88;border-radius:50%;transform:rotate(55deg) scaleX(1.45);box-shadow:0 0 24px #c8baff66}
+.orbit-core:after{inset:23%;transform:rotate(-55deg) scaleX(1.65);border-color:#ffb5d977}
+.orbit-ring{position:absolute;width:clamp(260px,34vw,410px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);animation:ringSpin 16s linear infinite;box-shadow:0 0 30px #8068ff22}
+.orbit-ring.r2{width:clamp(310px,40vw,490px);transform:rotateX(72deg) rotateZ(55deg);animation-duration:23s;animation-direction:reverse;border-style:dashed;opacity:.65}
+.orbit-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--b);box-shadow:0 0 22px var(--b);top:14%;left:20%;animation:dotFloat 4s ease-in-out infinite}
+.float-chip{position:absolute;padding:10px 15px;border:1px solid #ffffff55;border-radius:14px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);box-shadow:0 15px 35px #10072e33;color:var(--ink);font-size:.82rem;font-weight:700;letter-spacing:.02em;animation:chipFloat 5s ease-in-out infinite;transform:translateZ(55px)}
+.float-chip.one{top:13%;right:0}.float-chip.two{bottom:17%;left:0;animation-delay:-2s}.float-chip.three{bottom:5%;right:5%;animation-delay:-3.5s}
+@keyframes orbMorph{0%,100%{border-radius:34% 66% 58% 42% / 42% 38% 62% 58%}50%{border-radius:58% 42% 34% 66% / 55% 62% 38% 45%}}
+@keyframes orbFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes ringSpin{to{rotate:360deg}}
+@keyframes dotFloat{50%{translate:14px -20px;scale:1.35}}
+@keyframes chipFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -12px;rotate:3deg}}
+.card{transform-style:preserve-3d;will-change:transform;box-shadow:0 12px 35px #17143a0b}
+.card:hover{box-shadow:0 24px 55px #5436e822}
+.btn{transform:translateZ(0);will-change:transform}
+.btn:active{transform:scale(.96)}
+@media(max-width:760px){.hero{min-height:auto;padding:100px 0 55px}.hero .wrap{grid-template-columns:1fr;gap:12px}.hero-visual{min-height:300px;order:-1}.orbit-core{width:190px}.orbit-ring{width:260px}.orbit-ring.r2{width:310px}.float-chip.one{right:4%}.float-chip.two{left:2%}h1{font-size:clamp(3.5rem,17vw,6rem)}}
+@media(max-width:420px){.hero-visual{min-height:250px}.orbit-core{width:155px}.orbit-ring{width:215px}.orbit-ring.r2{width:255px}.float-chip{font-size:.72rem;padding:7px 10px}.float-chip.three{bottom:0}}
+@media(prefers-reduced-motion:reduce){.orbit-core,.orbit-ring,.orbit-dot,.float-chip{animation:none!important}}
 @keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(12deg)}}
 .role{font-size:clamp(1.2rem,3vw,1.7rem);min-height:1.8em;margin:18px 0 8px;color:var(--b);font-weight:600}
 .role::after{content:'|';animation:blink .8s steps(1) infinite}
@@ -78,6 +102,14 @@ footer .btns{justify-content:center}
 <p class="role" id="role">AI student</p>
 <p class="lead">First-year B.Tech Artificial Intelligence student at K.R. Mangalam University, looking for an internship where I can contribute, learn from experienced teams and grow through hands-on work.</p>
 <div class="btns"><a class="btn fill" href="#work">See my projects</a><a class="btn" href="mailto:aamnku1t077b@gmail.com">Email me</a></div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+  <div class="orbit-ring"></div><div class="orbit-ring r2"></div>
+  <div class="orbit-core"><span class="orbit-dot"></span></div>
+  <span class="float-chip one">✦ AI / ML</span>
+  <span class="float-chip two">⌘ Creative code</span>
+  <span class="float-chip three">↗ Building</span>
+</div>
 </div>
 </header>
 <div class="marq" aria-hidden="true"><div id="mq"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI-assisted development</span></div></div>
