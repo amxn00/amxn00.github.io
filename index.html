@@ -31,29 +31,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 h1{font-size:clamp(3.6rem,13vw,9rem);font-weight:800;letter-spacing:-.03em}
 h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(24px,5vw,70px)}
-.hero-copy{position:relative;z-index:1}
-.hero-visual{position:relative;min-height:430px;display:grid;place-items:center;perspective:1000px;isolation:isolate}
-.orbit-core{width:clamp(190px,23vw,290px);aspect-ratio:1;border-radius:34% 66% 58% 42% / 42% 38% 62% 58%;background:radial-gradient(circle at 28% 24%,#fff 0 3%,#b9aaff 8%,#7958f5 28%,#4020a8 58%,#171044 82%);box-shadow:inset -22px -28px 55px #10072e99,inset 12px 12px 32px #ffffff66,0 35px 90px #5436e866;transform:rotateX(18deg) rotateY(-22deg);animation:orbMorph 9s ease-in-out infinite,orbFloat 6s ease-in-out infinite;position:relative}
-.orbit-core:before,.orbit-core:after{content:"";position:absolute;inset:13%;border:1px solid #ffffff88;border-radius:50%;transform:rotate(55deg) scaleX(1.45);box-shadow:0 0 24px #c8baff66}
-.orbit-core:after{inset:23%;transform:rotate(-55deg) scaleX(1.65);border-color:#ffb5d977}
-.orbit-ring{position:absolute;width:clamp(260px,34vw,410px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);animation:ringSpin 16s linear infinite;box-shadow:0 0 30px #8068ff22}
-.orbit-ring.r2{width:clamp(310px,40vw,490px);transform:rotateX(72deg) rotateZ(55deg);animation-duration:23s;animation-direction:reverse;border-style:dashed;opacity:.65}
-.orbit-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--b);box-shadow:0 0 22px var(--b);top:14%;left:20%;animation:dotFloat 4s ease-in-out infinite}
-.float-chip{position:absolute;padding:10px 15px;border:1px solid #ffffff55;border-radius:14px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);box-shadow:0 15px 35px #10072e33;color:var(--ink);font-size:.82rem;font-weight:700;letter-spacing:.02em;animation:chipFloat 5s ease-in-out infinite;transform:translateZ(55px)}
-.float-chip.one{top:13%;right:0}.float-chip.two{bottom:17%;left:0;animation-delay:-2s}.float-chip.three{bottom:5%;right:5%;animation-delay:-3.5s}
-@keyframes orbMorph{0%,100%{border-radius:34% 66% 58% 42% / 42% 38% 62% 58%}50%{border-radius:58% 42% 34% 66% / 55% 62% 38% 45%}}
-@keyframes orbFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
-@keyframes ringSpin{to{rotate:360deg}}
-@keyframes dotFloat{50%{translate:14px -20px;scale:1.35}}
-@keyframes chipFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -12px;rotate:3deg}}
-.card{transform-style:preserve-3d;will-change:transform;box-shadow:0 12px 35px #17143a0b}
-.card:hover{box-shadow:0 24px 55px #5436e822}
-.btn{transform:translateZ(0);will-change:transform}
-.btn:active{transform:scale(.96)}
-@media(max-width:760px){.hero{min-height:auto;padding:100px 0 55px}.hero .wrap{grid-template-columns:1fr;gap:12px}.hero-visual{min-height:300px;order:-1}.orbit-core{width:190px}.orbit-ring{width:260px}.orbit-ring.r2{width:310px}.float-chip.one{right:4%}.float-chip.two{left:2%}h1{font-size:clamp(3.5rem,17vw,6rem)}}
-@media(max-width:420px){.hero-visual{min-height:250px}.orbit-core{width:155px}.orbit-ring{width:215px}.orbit-ring.r2{width:255px}.float-chip{font-size:.72rem;padding:7px 10px}.float-chip.three{bottom:0}}
-@media(prefers-reduced-motion:reduce){.orbit-core,.orbit-ring,.orbit-dot,.float-chip{animation:none!important}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.hero-copy{position:relative;z-index:2}
+.hero-visual{position:relative;min-height:470px;display:grid;place-items:center;isolation:isolate;overflow:visible}
+.dna-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 0 18px #ff9b3d55)}
+.dna-aura{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f08a3020 0, #b84a1510 38%,transparent 70%);filter:blur(18px);z-index:-1}
+.dna-orbit{position:absolute;width:78%;height:55%;border:1px solid #ffb15b33;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 45px #ff8c2a12;z-index:-1}
+.dna-orbit:after{content:"";position:absolute;inset:12%;border:1px dashed #ffc07830;border-radius:50%;transform:rotate(48deg)}
+.float-chip{position:absolute;padding:10px 15px;border:1px solid #ffc07845;border-radius:14px;background:#17120ed9;backdrop-filter:blur(16px);box-shadow:0 14px 38px #0006;color:#fff3e5;font-size:.78rem;font-weight:700;letter-spacing:.04em;animation:chipFloat 5s ease-in-out infinite;z-index:2}
+.float-chip.one{top:9%;right:-2%}.float-chip.two{bottom:18%;left:-4%;animation-delay:-2s}.float-chip.three{bottom:5%;right:4%;animation-delay:-3.5s}
+@keyframes chipFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:2deg}}
+@media(max-width:760px){.hero{min-height:auto;padding:94px 0 55px}.hero .wrap{grid-template-columns:1fr;gap:4px}.hero-visual{min-height:330px;order:-1}.float-chip.one{right:3%}.float-chip.two{left:1%}h1{font-size:clamp(3.5rem,17vw,6rem)}}
+@media(max-width:420px){.hero-visual{min-height:270px}.float-chip{font-size:.7rem;padding:7px 10px}.float-chip.three{bottom:0}}
+@media(prefers-reduced-motion:reduce){.float-chip{animation:none!important}}
 @keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(12deg)}}
 .role{font-size:clamp(1.2rem,3vw,1.7rem);min-height:1.8em;margin:18px 0 8px;color:var(--b);font-weight:600}
 .role::after{content:'|';animation:blink .8s steps(1) infinite}
@@ -104,11 +94,11 @@ footer .btns{justify-content:center}
 <div class="btns"><a class="btn fill" href="#work">See my projects</a><a class="btn" href="mailto:aamnku1t077b@gmail.com">Email me</a></div>
 </div>
 <div class="hero-visual" aria-hidden="true">
-  <div class="orbit-ring"></div><div class="orbit-ring r2"></div>
-  <div class="orbit-core"><span class="orbit-dot"></span></div>
-  <span class="float-chip one">✦ AI / ML</span>
-  <span class="float-chip two">⌘ Creative code</span>
-  <span class="float-chip three">↗ Building</span>
+  <div class="dna-aura"></div><div class="dna-orbit"></div>
+  <canvas class="dna-canvas" id="dna" aria-hidden="true"></canvas>
+  <span class="float-chip one">✦ Artificial intelligence</span>
+  <span class="float-chip two">⌘ Curiosity → creation</span>
+  <span class="float-chip three">↗ Always building</span>
 </div>
 </div>
 </header>
@@ -210,6 +200,17 @@ document.querySelectorAll('.card').forEach(c=>{
   c.onpointermove=e=>{if(still||e.pointerType!=='mouse')return;const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`perspective(900px) rotateY(${(x/b.width-.5)*5}deg) rotateX(${(.5-y/b.height)*5}deg)`};
   c.onpointerleave=()=>{c.style.transform='';c.style.setProperty('--x','-300px')};
 });
+// Cinematic particle DNA: two helical strands with a subtle depth illusion.
+const dna=$('#dna'),dg=dna.getContext('2d');let dW=0,dH=0,dpr=1,dots=[];
+function dnaSize(){dpr=Math.min(devicePixelRatio||1,2);dW=dna.clientWidth;dH=dna.clientHeight;dna.width=dW*dpr;dna.height=dH*dpr;dg.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:210},(_,i)=>({t:i/210*Math.PI*8, strand:i%2, drift:Math.random()*Math.PI*2, speed:.35+Math.random()*.7, size:.7+Math.random()*1.8}))}
+function dnaDraw(ms=0){if(!dW||!dH)return;dg.clearRect(0,0,dW,dH);const cx=dW*.5,cy=dH*.5,rx=Math.min(dW*.245,118),ry=Math.min(dH*.39,174),turn=still?0:ms*.00022;
+  const point=(t,side)=>{const a=t+turn,depth=Math.cos(a),x=cx+Math.sin(a)*rx*side,y=cy+(t/(Math.PI*8)-.5)*ry*2;return{x,y,depth,a}};
+  // Cross-links recede and brighten with their depth.
+  for(let k=0;k<34;k++){const t=k/34*Math.PI*8;const a=point(t,1),b=point(t,-1);dg.strokeStyle='#f5a04a';dg.globalAlpha=.08+.2*(Math.cos(t+turn)+1)/2;dg.lineWidth=1;dg.beginPath();dg.moveTo(a.x,a.y);dg.lineTo(b.x,b.y);dg.stroke()}
+  dots.forEach(p=>{const t=p.t+Math.sin(ms*.0005+p.drift)*.035,side=p.strand?1:-1,q=point(t,side);const twinkle=.65+.35*Math.sin(ms*.002*p.speed+p.drift),r=p.size*(.75+Math.max(0,q.depth)*.8);dg.globalAlpha=(.22+.72*(q.depth+1)/2)*twinkle;dg.fillStyle=p.strand?'#ffc477':'#f07832';dg.shadowBlur=8+q.depth*13;dg.shadowColor=p.strand?'#ffbd70':'#ff6b24';dg.beginPath();dg.arc(q.x,q.y,r,0,Math.PI*2);dg.fill()});
+  dg.shadowBlur=0;dg.globalAlpha=1;
+  if(!still)requestAnimationFrame(dnaDraw)}
+dnaSize();if(!still)requestAnimationFrame(dnaDraw);addEventListener('resize',dnaSize);
 const cv=$('#net'),g=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
 function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(80,W/13|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}));if(still)draw()}
 function line(a,b,max){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<max){g.globalAlpha=(1-d/max)*.6;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
