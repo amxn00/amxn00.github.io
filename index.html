@@ -81,7 +81,30 @@ footer .btns{justify-content:center}
 .js .rv{opacity:0;transform:perspective(800px) rotateX(12deg) translateY(50px);transition:opacity .8s,transform .8s}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.marq div{white-space:normal}}
-</style>
+
+/* Immersive project journey */
+.im-wrap{height:440vh;position:relative;background:#090b0f;color:#f5f1e9;margin-top:0}
+.im-stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#20242a 0,#0c0e12 48%,#07080b 100%);isolation:isolate}
+.im-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.im-grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
+.im-topline{position:absolute;z-index:3;top:34px;left:clamp(22px,6vw,90px);right:clamp(22px,6vw,90px);display:flex;justify-content:space-between;font:600 10px Figtree,sans-serif;letter-spacing:.2em;color:#a9a59b}
+.im-copy{position:absolute;z-index:3;left:clamp(22px,9vw,140px);top:50%;transform:translateY(-43%);width:min(510px,44vw);padding:28px 0}
+.im-beat{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.im-beat.active{opacity:1;transform:none;pointer-events:auto}
+.im-kicker{font:600 10px Figtree,sans-serif;letter-spacing:.22em;color:#f0a45e;margin-bottom:24px}
+.im-beat h2{font:500 clamp(2.8rem,6.2vw,6.4rem)/.94 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em;margin:0 0 24px;color:#f4f0e8}
+.im-beat h2 em{font-style:normal;color:#e99b56}
+.im-beat>p:not(.im-kicker){font:400 16px/1.7 Figtree,sans-serif;color:#b7b5b0;max-width:390px}
+.im-link{display:inline-flex;align-items:center;gap:18px;margin-top:30px;padding:13px 0;border-bottom:1px solid #e99b56;color:#f6d4b1;text-decoration:none;font:600 13px Figtree,sans-serif;letter-spacing:.04em}
+.im-link span{font-size:19px;transition:transform .2s}.im-link:hover span{transform:translate(4px,-4px)}
+.im-index{position:absolute;z-index:3;bottom:38px;left:clamp(22px,6vw,90px);display:flex;align-items:center;gap:14px;font:600 10px Figtree,sans-serif;letter-spacing:.14em;color:#a9a59b}
+.im-current{color:#f1a35f}.im-progress{width:90px;height:1px;background:#45413b}.im-progress i{display:block;width:25%;height:1px;background:#f1a35f;transition:width .3s}
+.im-plain-note{display:none}
+.im-stage.is-plain .im-plain-note{display:block;position:absolute;right:7%;bottom:42px;color:#999;font:11px Figtree,sans-serif}
+@media(max-width:760px){.im-wrap{height:420vh}.im-stage{min-height:600px}.im-topline{top:22px;font-size:8px}.im-copy{left:24px;right:24px;top:auto;bottom:105px;transform:none;width:auto;padding:0}.im-beat h2{font-size:clamp(2.8rem,12vw,4.8rem)}.im-beat>p:not(.im-kicker){font-size:14px;max-width:34ch}.im-kicker{margin-bottom:15px}.im-link{margin-top:18px}.im-index{bottom:28px;left:24px}.im-progress{width:62px}}
+@media(max-width:390px){.im-beat h2{font-size:2.65rem}.im-beat>p:not(.im-kicker){font-size:13px}.im-stage{min-height:620px}}
+@media(prefers-reduced-motion:reduce){.im-beat{transition:none}.im-wrap{height:auto}.im-stage{position:relative;height:auto;min-height:0;padding:100px 24px 80px}.im-canvas,.im-grain{display:none}.im-copy{position:relative;inset:auto;transform:none;width:auto}.im-beat{position:relative;opacity:1;transform:none;pointer-events:auto;margin:0 0 55px}.im-beat:not(:first-child){display:block}.im-index,.im-topline{display:none}}
+\n</style>
 </head>
 <body>
 <div id="bar"></div>
@@ -104,7 +127,22 @@ footer .btns{justify-content:center}
 </header>
 <div class="marq" aria-hidden="true"><div id="mq"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI-assisted development</span></div></div>
 
-<main class="wrap">
+<section class="im-wrap" id="immersive-work" aria-label="Immersive project journey">
+  <div class="im-stage is-plain">
+    <canvas class="im-canvas" aria-hidden="true"></canvas>
+    <div class="im-grain" aria-hidden="true"></div>
+    <div class="im-topline"><span>SELECTED WORK / 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <div class="im-copy">
+      <div class="im-beat active" data-beat="0"><p class="im-kicker">01 — THE LEDGER, REIMAGINED</p><h2>Make everyday<br><em>business smarter.</em></h2><p>ShopLedger AI turns paper bills and shop records into a searchable, voice-friendly workflow for local businesses.</p><a href="#work" class="im-link">Explore the project <span>↗</span></a></div>
+      <div class="im-beat" data-beat="1"><p class="im-kicker">02 — DEVELOPER INTELLIGENCE</p><h2>See your code<br><em>more clearly.</em></h2><p>RepoLens reads public GitHub signals and turns them into transparent portfolio insights and practical next steps.</p><a href="https://amxn00-repolens.lovable.app" target="_blank" rel="noopener" class="im-link">Open RepoLens <span>↗</span></a></div>
+      <div class="im-beat" data-beat="2"><p class="im-kicker">03 — FOCUS, IN MOTION</p><h2>Less chaos.<br><em>More momentum.</em></h2><p>TaskFlow brings projects, priorities and deadlines into a calm, local-first workspace with calendar export.</p><a href="https://github.com/amxn00/TaskFlow" target="_blank" rel="noopener" class="im-link">View TaskFlow <span>↗</span></a></div>
+      <div class="im-beat" data-beat="3"><p class="im-kicker">04 — SYSTEMS THINKING</p><h2>Build for the<br><em>real world.</em></h2><p>OrderOps explores order failures, cancellations and refund reconciliation through Python and synthetic data.</p><a href="https://github.com/amxn00/OrderOps-Open-Source-Evaluation" target="_blank" rel="noopener" class="im-link">View OrderOps <span>↗</span></a></div>
+    </div>
+    <div class="im-index"><span class="im-current">01</span><span class="im-progress"><i></i></span><span>04</span></div>
+    <div class="im-plain-note">An interactive journey through selected projects.</div>
+  </div>
+</section>
+\n<main class="wrap">
 <section id="work">
 <h2 class="rv">Projects</h2>
 <article class="card rv">
@@ -222,5 +260,39 @@ cv.parentElement.onpointerleave=()=>m={x:-999,y:-999};
 addEventListener('resize',()=>{if(cv.clientWidth!==W)size()});
 size();if(!still)draw();
 </script>
-</body>
+
+<script type="module">
+const wrap=document.querySelector('.im-wrap'),stage=wrap?.querySelector('.im-stage'),canvas=wrap?.querySelector('.im-canvas'),beats=[...document.querySelectorAll('.im-beat')],current=document.querySelector('.im-current'),progressBar=document.querySelector('.im-progress i');
+if(wrap&&stage&&canvas){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),plain=()=>stage.classList.add('is-plain');
+ let THREE,renderer,scene,camera,objects=[],raf=0,visible=false,last=0,progress=0,fresh=true;
+ const content=[
+  {name:'SHOPLEDGER AI',color:0xf0a15b,shape:'box'},
+  {name:'REPOLENS',color:0xd9d5c8,shape:'icosa'},
+  {name:'TASKFLOW',color:0x9caaa5,shape:'torus'},
+  {name:'ORDEROPS',color:0xc47b52,shape:'octa'}
+ ];
+ function setBeat(p){const n=Math.min(3,Math.floor(p*4));beats.forEach((b,i)=>b.classList.toggle('active',i===n));current.textContent=String(n+1).padStart(2,'0');progressBar.style.width=((n+1)*25)+'%'}
+ function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<600?1.5:2));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function frame(now){raf=0;if(!visible||!renderer)return;const rect=wrap.getBoundingClientRect(),target=Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height-innerHeight))),dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(reduced.matches)progress=target;else if(fresh)progress=target;else progress+=(target-progress)*(1-Math.exp(-5.5*dt));fresh=false;
+  const z=progress*25;camera.position.z=10-z;camera.position.x=Math.sin(progress*Math.PI*2)*.28;camera.position.y=Math.cos(progress*Math.PI*2)*.18;camera.lookAt(0,0,-z-2);
+  objects.forEach((o,i)=>{const local=(i*7.5-z);o.rotation.x=.18+progress*.45+i*.24;o.rotation.y=progress*.7+i*.65;o.position.x=(i%2?2.05:-2.05)+Math.sin(progress*5+i)*.22;o.position.y=Math.sin(progress*4+i)*.35;o.material.emissiveIntensity=.15+Math.max(0,1-Math.abs(local)/8)*.55;o.scale.setScalar(1+Math.max(0,1-Math.abs(local)/8)*.12)});
+  const nearest=Math.min(3,Math.floor(progress*4));setBeat(progress);renderer.render(scene,camera);if(!reduced.matches)raf=requestAnimationFrame(frame)
+ }
+ async function start(){try{
+  THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:innerWidth>700});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x090b0f,.035);camera=new THREE.PerspectiveCamera(38,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,10);
+  scene.add(new THREE.AmbientLight(0x9a9b9e,.75));const key=new THREE.PointLight(0xf3a15c,95,30);key.position.set(3,4,5);scene.add(key);const rim=new THREE.PointLight(0x82939a,65,26);rim.position.set(-4,-2,-10);scene.add(rim);
+  const mats=content.map(c=>new THREE.MeshStandardMaterial({color:c.color,metalness:.78,roughness:.27,emissive:c.color,emissiveIntensity:.2}));
+  content.forEach((c,i)=>{let geo;if(c.shape==='box')geo=new THREE.BoxGeometry(2.25,2.25,.42,4,4,1);else if(c.shape==='icosa')geo=new THREE.IcosahedronGeometry(1.45,1);else if(c.shape==='torus')geo=new THREE.TorusKnotGeometry(1,.38,140,18,2,3);else geo=new THREE.OctahedronGeometry(1.55,1);const mesh=new THREE.Mesh(geo,mats[i]);mesh.position.set(i%2?2.05:-2.05,0,-i*7.5);scene.add(mesh);objects.push(mesh);
+   const wire=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xf2c18f,wireframe:true,transparent:true,opacity:.09}));wire.scale.setScalar(1.015);mesh.add(wire);
+  });
+  const starsGeo=new THREE.BufferGeometry(),pos=[];for(let i=0;i<850;i++)pos.push((Math.random()-.5)*18,(Math.random()-.5)*11,-Math.random()*34);starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xb5a99a,size:.018,transparent:true,opacity:.65})));
+  resize();stage.classList.remove('is-plain');if(reduced.matches){setBeat(0);renderer.render(scene,camera)}else if(visible){last=performance.now();raf=requestAnimationFrame(frame)}
+ }catch(e){plain();console.warn('Immersive scene fallback active:',e)}}
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){if(renderer&&!reduced.matches&&!raf){fresh=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(!renderer)start()}else if(raf){cancelAnimationFrame(raf);raf=0}},{threshold:.01});observer.observe(wrap);
+ addEventListener('resize',resize,{passive:true});addEventListener('scroll',()=>{if(reduced.matches){const r=wrap.getBoundingClientRect();setBeat(Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight))))}},{passive:true});
+}
+</script>\n</body>
 </html>
