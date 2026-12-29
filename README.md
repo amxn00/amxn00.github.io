@@ -17,7 +17,7 @@ https://amxn00.github.io
 - Semantic HTML
 - CSS and responsive layouts
 - Vanilla JavaScript
-- CSS and JavaScript motion effects with reduced-motion support
+- A CSS 3D page-turning project ledger, with a plain list for reduced motion
 
 ## Run locally
 
