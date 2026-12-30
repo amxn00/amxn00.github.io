@@ -1,0 +1,19 @@
+import * as THREE from 'three';
+const canvas=document.querySelector('#focusScene');
+if(canvas&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(36,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,8);
+ const group=new THREE.Group();scene.add(group);
+ const coreGeo=new THREE.IcosahedronGeometry(1.03,5);const coreMat=new THREE.MeshPhysicalMaterial({color:0x9b8cff,metalness:.72,roughness:.19,transmission:.13,thickness:1.4,clearcoat:1,clearcoatRoughness:.12,emissive:0x2d2365,emissiveIntensity:.35});const core=new THREE.Mesh(coreGeo,coreMat);group.add(core);
+ const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.08,2),new THREE.MeshBasicMaterial({color:0xd9d0ff,wireframe:true,transparent:true,opacity:.2}));group.add(wire);
+ const rings=[];for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.55+i*.17,.012,8,160),new THREE.MeshStandardMaterial({color:i===1?0xc8f36b:0x9d8bff,metalness:.8,roughness:.25,emissive:i===1?0x50651d:0x302060,emissiveIntensity:.55}));ring.rotation.set(.6+i*.55,.2+i*.65,.5+i*.4);group.add(ring);rings.push(ring)}
+ const orbit=new THREE.Group();group.add(orbit);for(let i=0;i<28;i++){const a=i/28*Math.PI*2;const dot=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%4)*.004,10,10),new THREE.MeshBasicMaterial({color:i%5===0?0xc8f36b:0xb4a7ff,transparent:true,opacity:.85}));dot.position.set(Math.cos(a)*2.08,Math.sin(a)*2.08,Math.sin(a*3)*.15);orbit.add(dot)}
+ const light1=new THREE.PointLight(0xc5b7ff,65,12);light1.position.set(3,2,4);scene.add(light1);const light2=new THREE.PointLight(0xc8f36b,45,10);light2.position.set(-3,-1,3);scene.add(light2);scene.add(new THREE.AmbientLight(0x8b91d8,1.3));
+ const dustGeo=new THREE.BufferGeometry(),dustCount=220,positions=new Float32Array(dustCount*3);for(let i=0;i<dustCount;i++){positions[i*3]=(Math.random()-.5)*6;positions[i*3+1]=(Math.random()-.5)*4;positions[i*3+2]=(Math.random()-.5)*2}dustGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xb9b2ff,size:.018,transparent:true,opacity:.6}));scene.add(dust);
+ let pointerX=0,pointerY=0,scroll=0,frame=0;const onMove=e=>{const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5};canvas.addEventListener('pointermove',onMove);
+ const observer=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});observer.observe(canvas);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=true;document.addEventListener('visibilitychange',()=>active=!document.hidden);
+ function animate(){if(!active)return;frame+=.008;group.rotation.y+=(pointerX*.25+Math.sin(frame*.45)*.09-group.rotation.y)*.025;group.rotation.x+=(pointerY*.18+Math.cos(frame*.35)*.06-group.rotation.x)*.025;core.rotation.y=frame*.18;wire.rotation.y=-frame*.1;wire.rotation.x=frame*.08;rings.forEach((r,i)=>{r.rotation.z+=.002*(i+1);r.rotation.x+=.001*(i+1)});orbit.rotation.z=-frame*.12;dust.rotation.y=frame*.025;group.position.y=Math.sin(frame)*.08;renderer.render(scene,camera);requestAnimationFrame(animate)}animate();
+ }catch(err){canvas.style.display='none';console.warn('3D scene fallback active',err)}
+}
