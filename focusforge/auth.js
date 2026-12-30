@@ -87,3 +87,16 @@ profileButton?.addEventListener("click", async () => {
     profileButton.disabled = false;
   }
 });
+
+const art = document.getElementById("focusArt");
+if (art && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  art.addEventListener("pointermove", (event) => {
+    const rect = art.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    art.style.setProperty("--tilt-x", (y * -7).toFixed(2) + "deg");
+    art.style.setProperty("--tilt-y", (x * 9).toFixed(2) + "deg");
+    art.style.transform = `translateY(-50%) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))`;
+  });
+  art.addEventListener("pointerleave", () => { art.style.transform = "translateY(-50%) rotateX(0) rotateY(0)"; });
+}

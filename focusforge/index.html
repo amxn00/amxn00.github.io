@@ -11,23 +11,40 @@
 <script type="module" src="./auth.js"></script><script type="module" src="./scene.js"></script><script defer src="./app.js"></script>
 </head>
 <body class="auth-checking"><div class="auth-gate" id="authGate" aria-live="polite">
-  <div class="auth-noise"></div><div class="auth-left">
-    <a class="auth-brand" href="#"><span>✳</span> focusforge<span class="auth-brand-dot">.</span></a>
-    <div class="auth-story"><div class="auth-eyebrow"><i></i> YOUR SPACE. YOUR PACE.</div>
-      <h1>Make time<br>for <em>what matters.</em></h1>
-      <p>A quieter space for ambitious minds. Sign in, find your rhythm, and make every session count.</p>
-      <div class="auth-proof"><span class="proof-line"></span><span>FOCUS IS A PRACTICE.</span><span class="proof-line"></span></div>
+  <div class="auth-shell">
+    <div class="auth-topline"><a class="auth-brand" href="#"><span>✳</span> focusforge<span class="auth-brand-dot">.</span></a><span class="auth-top-note"><i></i> YOUR PERSONAL FOCUS SPACE</span></div>
+    <div class="auth-layout">
+      <section class="auth-visual">
+        <div class="auth-copy">
+          <div class="auth-eyebrow"><span></span> MAKE SPACE FOR YOURSELF</div>
+          <h1>Find your<br><em>focus.</em><br>Own your day.</h1>
+          <p>Less noise. More intention. A dedicated space to turn small, consistent sessions into meaningful progress.</p>
+          <div class="auth-micro"><b>01</b><span>SET AN INTENTION</span><i></i><b>02</b><span>GET IN THE FLOW</span></div>
+        </div>
+        <div class="focus-art" id="focusArt" aria-hidden="true">
+          <div class="art-grid"></div><div class="art-glow"></div>
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
+          <div class="art-core"><div class="core-inner">✳</div></div>
+          <div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+          <span class="art-node node-a"></span><span class="art-node node-b"></span><span class="art-node node-c"></span>
+          <div class="art-label label-a"><span>FOCUS</span><b>01 / 03</b></div><div class="art-label label-b"><span>FLOW STATE</span><b>∞</b></div>
+        </div>
+        <div class="auth-bottomline"><span>FOCUSFORGE / 001</span><span>BUILT FOR DEEP WORK</span><span>© 2026</span></div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-card-index"><span>WELCOME TO FOCUSFORGE</span><span class="auth-index-mark">✳</span></div>
+          <div class="auth-card-heading"><span class="auth-mini-orbit">✦</span><h2>Your next chapter<br>starts here.</h2><p>Sign in to pick up where your ambition left off.</p></div>
+          <button class="google-signin" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span><span>Continue with Google</span><span class="google-arrow">↗</span></button>
+          <p class="auth-error" id="authError" role="alert"></p>
+          <div class="auth-divider"><span></span><small>ONE ACCOUNT. YOUR OWN SPACE.</small><span></span></div>
+          <div class="auth-benefits"><div><i>◷</i><span><b>Find your rhythm</b><small>Focus sessions that add up.</small></span></div><div><i>↗</i><span><b>See your progress</b><small>Make every day count.</small></span></div></div>
+          <p class="auth-legal">By continuing, you agree to use your focus intentionally.<br>Your tasks and progress remain on this device.</p>
+        </div>
+        <div class="auth-panel-foot"><span>LESS NOISE. MORE INTENTION.</span><span>SECURE GOOGLE SIGN-IN</span></div>
+      </section>
     </div>
-    <div class="auth-foot"><span>FOCUSFORGE / 001</span><span>BUILT FOR DEEP WORK</span></div>
   </div>
-  <div class="auth-right"><div class="auth-card">
-    <div class="auth-card-index">WELCOME BACK <span>✳</span></div>
-    <div class="auth-orbit"><div class="auth-orbit-core">✳</div><i></i><b></b></div>
-    <h2>Find your flow.</h2><p class="auth-subtitle">Sign in to step into your personal focus space.</p>
-    <button class="google-signin" id="googleSignIn"><span class="google-g" aria-hidden="true">G</span><span>Continue with Google</span><span class="google-arrow">↗</span></button>
-    <p class="auth-error" id="authError" role="alert"></p>
-    <div class="auth-legal">By continuing, you agree to use your focus intentionally.<br>Your progress stays on this device.</div>
-  </div><div class="auth-right-foot">LESS NOISE. MORE INTENTION.</div></div>
 </div>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
 <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">✳</span> focusforge<span class="brand-dot">.</span></a><nav class="topnav"><a class="active" href="#overview">Overview</a><a href="#planner">Planner</a><a href="#insights">Insights</a></nav><div class="top-actions"><span class="date-pill" id="todayDate">Today</span><button class="avatar" id="profileButton" aria-label="Sign out" title="Sign out">A</button></div><button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button></header>
