@@ -1,348 +1,483 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Aman Kumar is an Artificial Intelligence student building practical projects in frontend development, Python and AI. Explore TaskFlow, RepoLens and other work.">
-<meta name="theme-color" content="#5436e8">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Aman Kumar — AI student and developer">
-<meta property="og:description" content="Projects including TaskFlow and RepoLens, plus learning and experiments in AI, Python and frontend development.">
-<meta property="og:url" content="https://amxn00.github.io/">
-<title>Aman Kumar — AI Student &amp; Developer</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="claude:search" content="Animated portfolio of Aman Kumar, a first-year B.Tech Artificial Intelligence student. It shows projects, skills, education and contact links, with an interactive particle network and scroll effects.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef1ff;--card:#fff;--ink:#17143a;--mute:#55527a;--a:#5436e8;--b:#d1337a;--line:#d5d8f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100c2b;--card:#1b1642;--ink:#f1efff;--mute:#b4afdc;--a:#9d8aff;--b:#ff7ab4;--line:#322b6b;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#100c2b;--card:#1b1642;--ink:#f1efff;--mute:#b4afdc;--a:#9d8aff;--b:#ff7ab4;--line:#322b6b;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
-h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
-a{color:var(--a)}
-a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
-.hero{min-height:92vh;position:relative;display:flex;align-items:center}
-canvas{position:absolute;inset:0;width:100%;height:100%}
-.wrap{width:min(1040px,100% - 40px);margin:auto;position:relative}
-h1{font-size:clamp(3.6rem,13vw,9rem);font-weight:800;letter-spacing:-.03em}
-h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
-
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:clamp(20px,4vw,56px)}
-.hero-copy{position:relative;z-index:2}
-.hero-visual{position:relative;min-height:470px;display:grid;place-items:center;isolation:isolate;overflow:visible}
-.dna-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 0 18px #ff9b3d55)}
-.dna-aura{position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f08a3020 0, #b84a1510 38%,transparent 70%);filter:blur(18px);z-index:-1}
-.dna-orbit{position:absolute;width:78%;height:55%;border:1px solid #ffb15b33;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 45px #ff8c2a12;z-index:-1}
-.dna-orbit:after{content:"";position:absolute;inset:12%;border:1px dashed #ffc07830;border-radius:50%;transform:rotate(48deg)}
-.float-chip{position:absolute;padding:10px 15px;border:1px solid #ffc07845;border-radius:14px;background:#17120ed9;backdrop-filter:blur(16px);box-shadow:0 14px 38px #0006;color:#fff3e5;font-size:.78rem;font-weight:700;letter-spacing:.04em;animation:chipFloat 5s ease-in-out infinite;z-index:2}
-.float-chip.one{top:9%;right:-2%}.float-chip.two{bottom:18%;left:-4%;animation-delay:-2s}.float-chip.three{bottom:5%;right:4%;animation-delay:-3.5s}
-@keyframes chipFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:2deg}}
-@media(max-width:760px){.hero{min-height:auto;padding:94px 0 55px}.hero .wrap{grid-template-columns:1fr;gap:4px}.hero-visual{min-height:330px;order:-1}.float-chip.one{right:3%}.float-chip.two{left:1%}h1{font-size:clamp(3.5rem,17vw,6rem)}}
-@media(max-width:420px){.hero-visual{min-height:270px}.float-chip{font-size:.7rem;padding:7px 10px}.float-chip.three{bottom:0}}
-@media(prefers-reduced-motion:reduce){.float-chip{animation:none!important}}
-@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(12deg)}}
-.role{font-size:clamp(1.2rem,3vw,1.7rem);min-height:1.8em;margin:18px 0 8px;color:var(--b);font-weight:600}
-.role::after{content:'|';animation:blink .8s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:56ch;color:var(--mute)}
-.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.btn{padding:13px 24px;border-radius:40px;border:2px solid var(--a);text-decoration:none;font-weight:600;transition:transform .25s,box-shadow .25s}
-.btn.fill{background:var(--a);color:var(--bg)}
-.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px -10px var(--a)}
-.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap}
-.marq div{display:inline-block;animation:move 22s linear infinite;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
-.marq:hover div{animation-play-state:paused}
-.marq span{margin-right:48px}
-@keyframes move{to{transform:translateX(-50%)}}
-section{padding:90px 0 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;transition:transform .2s,border-color .3s;background-image:radial-gradient(300px at var(--x,-300px) var(--y,-300px),color-mix(in srgb,var(--a) 20%,transparent),transparent)}
-.card:hover{border-color:var(--a)}
-.main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px;align-items:center}
-h3{font-size:1.6rem;margin-bottom:10px}
-.chat{display:flex;flex-direction:column;gap:10px;font-size:.95rem}
-.chat p{padding:10px 15px;border-radius:16px;background:var(--bg);align-self:flex-start;animation:pop 9s infinite both}
-.chat p:nth-child(odd){align-self:flex-end;background:var(--a);color:var(--bg)}
-.chat p:nth-child(2){animation-delay:1s}.chat p:nth-child(3){animation-delay:2.2s}.chat p:nth-child(4){animation-delay:3.2s}
-.chat small{color:var(--mute)}
-@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9)}6%,90%{opacity:1;transform:none}100%{opacity:0}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:24px}
-.chips{display:flex;flex-wrap:wrap;gap:12px}
-.chips span{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 20px;transition:.3s}
-.chips span:hover{background:var(--b);color:var(--bg);transform:rotate(-4deg) scale(1.08)}
-.time{border-left:3px solid var(--a);padding-left:24px}
-.time div{margin-bottom:24px}
-.time p{color:var(--mute)}
-footer{padding:100px 0 60px;text-align:center}
-footer .btns{justify-content:center}
-.js .rv{opacity:0;transform:perspective(800px) rotateX(12deg) translateY(50px);transition:opacity .8s,transform .8s}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.marq div{white-space:normal}}
-
-/* Immersive project journey */
-.im-wrap{height:440vh;position:relative;background:#090b0f;color:#f5f1e9;margin-top:0}
-.im-stage{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#20242a 0,#0c0e12 48%,#07080b 100%);isolation:isolate}
-.im-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.im-grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E")}
-.im-topline{position:absolute;z-index:3;top:34px;left:clamp(22px,6vw,90px);right:clamp(22px,6vw,90px);display:flex;justify-content:space-between;font:600 10px Figtree,sans-serif;letter-spacing:.2em;color:#a9a59b}
-.im-copy{position:absolute;z-index:3;left:clamp(22px,9vw,140px);top:50%;transform:translateY(-43%);width:min(510px,44vw);padding:28px 0}
-.im-beat{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.im-beat.active{opacity:1;transform:none;pointer-events:auto}
-.im-kicker{font:600 10px Figtree,sans-serif;letter-spacing:.22em;color:#f0a45e;margin-bottom:24px}
-.im-beat h2{font:500 clamp(2.8rem,6.2vw,6.4rem)/.94 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em;margin:0 0 24px;color:#f4f0e8}
-.im-beat h2 em{font-style:normal;color:#e99b56}
-.im-beat>p:not(.im-kicker){font:400 16px/1.7 Figtree,sans-serif;color:#b7b5b0;max-width:390px}
-.im-link{display:inline-flex;align-items:center;gap:18px;margin-top:30px;padding:13px 0;border-bottom:1px solid #e99b56;color:#f6d4b1;text-decoration:none;font:600 13px Figtree,sans-serif;letter-spacing:.04em}
-.im-link span{font-size:19px;transition:transform .2s}.im-link:hover span{transform:translate(4px,-4px)}
-.im-index{position:absolute;z-index:3;bottom:38px;left:clamp(22px,6vw,90px);display:flex;align-items:center;gap:14px;font:600 10px Figtree,sans-serif;letter-spacing:.14em;color:#a9a59b}
-.im-current{color:#f1a35f}.im-progress{width:90px;height:1px;background:#45413b}.im-progress i{display:block;width:25%;height:1px;background:#f1a35f;transition:width .3s}
-.im-plain-note{display:none}
-.im-stage.is-plain .im-plain-note{display:block;position:absolute;right:7%;bottom:42px;color:#999;font:11px Figtree,sans-serif}
-@media(max-width:760px){.im-wrap{height:420vh}.im-stage{min-height:600px}.im-topline{top:22px;font-size:8px}.im-copy{left:24px;right:24px;top:auto;bottom:105px;transform:none;width:auto;padding:0}.im-beat h2{font-size:clamp(2.8rem,12vw,4.8rem)}.im-beat>p:not(.im-kicker){font-size:14px;max-width:34ch}.im-kicker{margin-bottom:15px}.im-link{margin-top:18px}.im-index{bottom:28px;left:24px}.im-progress{width:62px}}
-@media(max-width:390px){.im-beat h2{font-size:2.65rem}.im-beat>p:not(.im-kicker){font-size:13px}.im-stage{min-height:620px}}
-@media(prefers-reduced-motion:reduce){.im-beat{transition:none}.im-wrap{height:auto}.im-stage{position:relative;height:auto;min-height:0;padding:100px 24px 80px}.im-canvas,.im-grain{display:none}.im-copy{position:relative;inset:auto;transform:none;width:auto}.im-beat{position:relative;opacity:1;transform:none;pointer-events:auto;margin:0 0 55px}.im-beat:not(:first-child){display:block}.im-index,.im-topline{display:none}}
-\n</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aman Kumar (amxn00) — B.Tech Artificial Intelligence student building AI-powered tools, interactive 3D web experiences, and developer utilities.">
+  <meta name="theme-color" content="#07080c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aman Kumar — AI Student & Interactive Frontend Builder">
+  <meta property="og:description" content="Explore interactive 3D work, FocusForge, RepoLens, ClipVault, WeatherSpace, TaskFlow, and OrderOps.">
+  <meta property="og:url" content="https://amxn00.github.io/">
+  <title>Aman Kumar — AI Student &amp; Interactive Builder</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-<div id="bar"></div>
-<header class="hero">
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="wrap">
-<h1 id="name">Aman Kumar</h1>
-<p class="role" id="role">AI student</p>
-<p class="lead">First-year B.Tech Artificial Intelligence student at K.R. Mangalam University, looking for an internship where I can contribute, learn from experienced teams and grow through hands-on work.</p>
-<div class="btns"><a class="btn fill" href="#work">See my projects</a><a class="btn" href="mailto:aamnku1t077b@gmail.com">Email me</a></div>
-</div>
-<div class="hero-visual" aria-hidden="true">
-  <div class="dna-aura"></div><div class="dna-orbit"></div>
-  <canvas class="dna-canvas" id="dna" aria-hidden="true"></canvas>
-  <span class="float-chip one">✦ Artificial intelligence</span>
-  <span class="float-chip two">⌘ Curiosity → creation</span>
-  <span class="float-chip three">↗ Always building</span>
-</div>
-</div>
-</header>
-<div class="marq" aria-hidden="true"><div id="mq"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI-assisted development</span></div></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
-<section class="im-wrap" id="immersive-work" aria-label="Immersive project journey">
-  <div class="im-stage is-plain">
-    <canvas class="im-canvas" aria-hidden="true"></canvas>
-    <div class="im-grain" aria-hidden="true"></div>
-    <div class="im-topline"><span>SELECTED WORK / 2026</span><span>SCROLL TO EXPLORE ↓</span></div>
-    <div class="im-copy">
-      <div class="im-beat active" data-beat="0"><p class="im-kicker">01 — THE LEDGER, REIMAGINED</p><h2>Make everyday<br><em>business smarter.</em></h2><p>ShopLedger AI turns paper bills and shop records into a searchable, voice-friendly workflow for local businesses.</p><a href="#work" class="im-link">Explore the project <span>↗</span></a></div>
-      <div class="im-beat" data-beat="1"><p class="im-kicker">02 — DEVELOPER INTELLIGENCE</p><h2>See your code<br><em>more clearly.</em></h2><p>RepoLens reads public GitHub signals and turns them into transparent portfolio insights and practical next steps.</p><a href="https://amxn00-repolens.lovable.app" target="_blank" rel="noopener" class="im-link">Open RepoLens <span>↗</span></a></div>
-      <div class="im-beat" data-beat="2"><p class="im-kicker">03 — FOCUS, IN MOTION</p><h2>Less chaos.<br><em>More momentum.</em></h2><p>TaskFlow brings projects, priorities and deadlines into a calm, local-first workspace with calendar export.</p><a href="https://github.com/amxn00/TaskFlow" target="_blank" rel="noopener" class="im-link">View TaskFlow <span>↗</span></a></div>
-      <div class="im-beat" data-beat="3"><p class="im-kicker">04 — SYSTEMS THINKING</p><h2>Build for the<br><em>real world.</em></h2><p>OrderOps explores order failures, cancellations and refund reconciliation through Python and synthetic data.</p><a href="https://github.com/amxn00/OrderOps-Open-Source-Evaluation" target="_blank" rel="noopener" class="im-link">View OrderOps <span>↗</span></a></div>
-    </div>
-    <div class="im-index"><span class="im-current">01</span><span class="im-progress"><i></i></span><span>04</span></div>
-    <div class="im-plain-note">An interactive journey through selected projects.</div>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__bar"></div>
   </div>
-</section>
-\n<main class="wrap">
-<section id="work">
-<h2 class="rv">Projects</h2>
-<article class="card rv">
-<div class="main">
-<div><h3>ShopLedger AI</h3><p>I contributed to a functional prototype that helps local shopkeepers record and retrieve bills, stock, loan payments and customer credit (udhaar). An AI assistant answers shop questions and surfaces stored information. Our team presented it to judges.</p></div>
-<div class="chat"><p>Who has udhaar pending?</p><p>Here are the customers with unpaid credit.</p><p>What is low in stock?</p><p>Showing items that need restocking.</p><small>Illustrative conversation, not a live demo</small></div>
-</div>
-</article>
-<article class="card rv" style="margin-top:24px">
-<div class="main">
-<div>
-<h3>RepoLens</h3>
-<p>A public GitHub portfolio analyzer for students and early-career developers. It reviews profile and repository signals, explains a transparent portfolio-readiness score, and gives actionable recommendations. Built with React 19, TypeScript and TanStack Start.</p>
-<div class="btns">
-<a class="btn fill" href="https://amxn00-repolens.lovable.app" target="_blank" rel="noopener">Try live app</a>
-<a class="btn" href="https://github.com/amxn00/repolens" target="_blank" rel="noopener">View source</a>
-</div>
-</div>
-<div class="chat">
-<p>Analyze a public GitHub profile</p>
-<p>Review documentation and engineering signals</p>
-<p>See category-by-category scoring</p>
-<p>Export JSON and CSV reports</p>
-<small>Uses public GitHub data; no sign-in or token required</small>
-</div>
-</div>
-</article>
-<article class="card rv" style="margin-top:24px">
-<div class="main">
-<div>
-<h3>TaskFlow</h3>
-<p>A responsive, local-first task manager built with React and TypeScript. Organise work by project, priority and due date; switch between Today, Upcoming, All Tasks and Completed; search and filter tasks; and export schedules to Google Calendar using standard .ics files. Task data stays in the browser with localStorage.</p>
-<div class="btns"><a class="btn fill" href="https://github.com/amxn00/TaskFlow" target="_blank" rel="noopener">View source</a></div>
-</div>
-<div class="chat">
-<p>Create and organise tasks by project</p>
-<p>Track priorities, due dates and completion</p>
-<p>Search tasks and switch between focused views</p>
-<p>Export tasks to Google Calendar with .ics</p>
-<small>TypeScript checks, Vitest tests and production build pass in GitHub Actions</small>
-</div>
-</div>
-</article>
-<article class="card rv" style="margin-top:24px">
-<div class="main">
-<div>
-<h3>OrderOps — Open-source evaluation</h3>
-<p>A Python project focused on order failures, cancellations and refund reconciliation in a food-delivery workflow, using synthetic data. This is an evaluation exercise; implementation and required documentation are in progress.</p>
-<div class="btns"><a class="btn fill" href="https://github.com/amxn00/OrderOps-Open-Source-Evaluation" target="_blank" rel="noopener">View repository</a></div>
-</div>
-<div class="chat"><p>Order lifecycle and cancellation rules</p><p>Idempotency and refund reconciliation</p><p>Python tests and synthetic fixtures</p><small>Evaluation starter — not presented as a completed product</small></div>
-</div>
-</article>
-<article class="card rv" style="margin-top:24px"><h3>College website</h3><p>Created a website for the college using AI-assisted development tools, learning how to structure pages, organise content and turn requirements into a web experience.</p></article>
-</section>
 
-<section>
-<h2 class="rv">Skills and interests</h2>
-<div class="chips rv"><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Prompt engineering</span><span>AI/ML</span><span>Frontend development</span><span>Full-stack development</span></div>
-</section>
+  <!-- Preloader Curtain -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__top">
+        <span>amxn00 // portfolio</span>
+        <span>2026 — 2027</span>
+      </div>
+      <div class="preloader__count">000</div>
+      <div class="preloader__track">
+        <div class="preloader__fill"></div>
+      </div>
+    </div>
+  </div>
 
-<section>
-<h2 class="rv">Education</h2>
-<div class="time rv">
-<div><h3>B.Tech, Artificial Intelligence</h3><p>K.R. Mangalam University, 2026 to 2030 (expected)</p></div>
-<div><h3>Advanced AI/ML course</h3><p>In progress, expected December 2026</p></div>
-<div><h3>Class XII</h3><p>Railway School, Sini, 2026</p></div>
-<div><h3>Class X</h3><p>Chinmaya Vidyalaya, Jamshedpur</p></div>
-</div>
-</section>
+  <!-- Floating Navigation -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>amxn00</span>
+      </a>
+      <div class="nav__links">
+        <a href="#odyssey">3D Odyssey</a>
+        <a href="#work">Selected Work</a>
+        <a href="#about">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav__actions">
+        <span class="status-pill">
+          <span class="status-pill__pulse" aria-hidden="true"></span>
+          Open to Internships
+        </span>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav__toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </div>
 
-<footer class="rv">
-<h2>Let’s work together</h2>
-<p>Open to remote and on-site internships in AI/ML, frontend, full-stack and prompt engineering. Based in Gurugram, India.</p>
-<div class="btns"><a class="btn fill" href="mailto:aamnku1t077b@gmail.com">aamnku1t077b@gmail.com</a><a class="btn" href="https://linkedin.com/in/amankumar05102007" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/amxn00" target="_blank" rel="noopener">GitHub</a></div>
-</footer>
-</main>
-<script>
-const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#mq').innerHTML+=$('#mq').innerHTML;
-if('IntersectionObserver' in window){
-  document.documentElement.classList.add('js');
-  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-}
-addEventListener('scroll',()=>{const d=document.documentElement;$('#bar').style.transform=`scaleX(${scrollY/(d.scrollHeight-innerHeight)})`},{passive:true});
-$('#name').setAttribute('aria-label','Aman Kumar');
-let i=0;
-$('#name').innerHTML=['Aman','Kumar'].map(w=>'<span style="display:block;animation:none">'+[...w].map(c=>`<span aria-hidden="true" style="animation-delay:${i++*.08}s">${c}</span>`).join('')+'</span>').join('');
-const roles=['AI student','Frontend developer in the making','Prompt engineering enthusiast','Open to internships'];
-if(!still){let r=0,n=0,dir=1;(function type(){const t=roles[r];n+=dir;$('#role').textContent=t.slice(0,n);let wait=dir>0?70:35;if(n===t.length){dir=-1;wait=1500}else if(n===0){dir=1;r=(r+1)%roles.length}setTimeout(type,wait)})()}
-document.querySelectorAll('.card').forEach(c=>{
-  c.onpointermove=e=>{if(still||e.pointerType!=='mouse')return;const b=c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.transform=`perspective(900px) rotateY(${(x/b.width-.5)*5}deg) rotateX(${(.5-y/b.height)*5}deg)`};
-  c.onpointerleave=()=>{c.style.transform='';c.style.setProperty('--x','-300px')};
-});
-// Cinematic particle DNA: two helical strands with a subtle depth illusion.
-const dna=$('#dna'),dg=dna.getContext('2d');let dW=0,dH=0,dpr=1,dots=[];
-function dnaSize(){dpr=Math.min(devicePixelRatio||1,2);dW=dna.clientWidth;dH=dna.clientHeight;dna.width=dW*dpr;dna.height=dH*dpr;dg.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:210},(_,i)=>({t:i/210*Math.PI*8, strand:i%2, drift:Math.random()*Math.PI*2, speed:.35+Math.random()*.7, size:.7+Math.random()*1.8}))}
-function dnaDraw(ms=0){if(!dW||!dH)return;dg.clearRect(0,0,dW,dH);const cx=dW*.5,cy=dH*.5,rx=Math.min(dW*.245,118),ry=Math.min(dH*.39,174),turn=still?0:ms*.00022;
-  const point=(t,side)=>{const a=t+turn,depth=Math.cos(a),x=cx+Math.sin(a)*rx*side,y=cy+(t/(Math.PI*8)-.5)*ry*2;return{x,y,depth,a}};
-  // Cross-links recede and brighten with their depth.
-  for(let k=0;k<34;k++){const t=k/34*Math.PI*8;const a=point(t,1),b=point(t,-1);dg.strokeStyle='#f5a04a';dg.globalAlpha=.08+.2*(Math.cos(t+turn)+1)/2;dg.lineWidth=1;dg.beginPath();dg.moveTo(a.x,a.y);dg.lineTo(b.x,b.y);dg.stroke()}
-  dots.forEach(p=>{const t=p.t+Math.sin(ms*.0005+p.drift)*.035,side=p.strand?1:-1,q=point(t,side);const twinkle=.65+.35*Math.sin(ms*.002*p.speed+p.drift),r=p.size*(.75+Math.max(0,q.depth)*.8);dg.globalAlpha=(.22+.72*(q.depth+1)/2)*twinkle;dg.fillStyle=p.strand?'#ffc477':'#f07832';dg.shadowBlur=8+q.depth*13;dg.shadowColor=p.strand?'#ffbd70':'#ff6b24';dg.beginPath();dg.arc(q.x,q.y,r,0,Math.PI*2);dg.fill()});
-  dg.shadowBlur=0;dg.globalAlpha=1;
-  if(!still)requestAnimationFrame(dnaDraw)}
-dnaSize();if(!still)requestAnimationFrame(dnaDraw);addEventListener('resize',dnaSize);
-const cv=$('#net'),g=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
-function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(80,W/13|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}));if(still)draw()}
-function line(a,b,max){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<max){g.globalAlpha=(1-d/max)*.6;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
-function draw(){const s=getComputedStyle(document.documentElement);g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle=s.getPropertyValue('--a');
-  P.forEach((p,k)=>{if(!still){p.x+=p.u;p.y+=p.v;if(p.x<0||p.x>W)p.u*=-1;if(p.y<0||p.y>H)p.v*=-1}g.globalAlpha=.6;g.beginPath();g.arc(p.x,p.y,2.2,0,7);g.fill();for(let j=k+1;j<P.length;j++)line(p,P[j],110);line(p,m,180)});
-  if(!still)requestAnimationFrame(draw)}
-cv.parentElement.onpointermove=e=>{const b=cv.getBoundingClientRect();m={x:e.clientX-b.left,y:e.clientY-b.top}};
-cv.parentElement.onpointerleave=()=>m={x:-999,y:-999};
-addEventListener('resize',()=>{if(cv.clientWidth!==W)size()});
-size();if(!still)draw();
-</script>
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-drawer" id="mobile-menu">
+    <a href="#odyssey">3D Odyssey</a>
+    <a href="#work">Selected Work</a>
+    <a href="#about">Capabilities</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/amxn00" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
 
-<script type="module">
-const CONTENT=[
- {title:"SHOPLEDGER AI",kind:"ledger",color:0xd98a4a},
- {title:"REPOLENS",kind:"lens",color:0xd5d0c5},
- {title:"TASKFLOW",kind:"flow",color:0x8eaaa5},
- {title:"ORDEROPS",kind:"systems",color:0xc47c55}
-];
-const wrap=document.querySelector('.im-wrap'),stage=wrap?.querySelector('.im-stage'),canvas=wrap?.querySelector('.im-canvas');
-if(wrap&&stage&&canvas){
- const beats=[...wrap.querySelectorAll('.im-beat')],count=beats.length;
- const current=wrap.querySelector('.im-current'),bar=wrap.querySelector('.im-progress i');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let THREE,renderer,scene,camera,rigs=[],portals=[],raf=0,visible=false,last=0,progress=0,fresh=true;
- function progressFromScroll(){const r=wrap.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))}
- function setBeat(p){const n=Math.min(count-1,Math.floor(p*count));beats.forEach((el,i)=>el.classList.toggle('active',i===n));if(current)current.textContent=String(n+1).padStart(2,'0');if(bar)bar.style.width=((n+1)/count*100)+'%'}
- function plain(){stage.classList.add('is-plain');setBeat(progressFromScroll())}
- function resize(){if(!renderer)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<600?1.35:1.8));renderer.setSize(stage.clientWidth,stage.clientHeight,false);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()}
- function frame(now){
-  raf=0;if(!visible||!renderer)return;
-  const target=progressFromScroll(),dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-  if(reduced.matches)progress=Math.round(target*(count-1))/(count-1);
-  else if(fresh)progress=target;
-  else progress+=(target-progress)*(1-Math.exp(-4.8*dt));
-  fresh=false;setBeat(progress);
-  const travel=progress*32;
-  camera.position.set(Math.sin(progress* Math.PI*2)*.16,Math.sin(progress*4)*.12,8-travel);
-  camera.rotation.set(0,0,0);
-  camera.lookAt(Math.sin(progress*Math.PI*2)*.12,0,camera.position.z-4.5);
-  rigs.forEach((o,i)=>{const focus=1-Math.min(1,Math.abs(travel-i*8)/5);o.rotation.x=.12+progress*.4+i*.31;o.rotation.y=progress*.55+i*.5;o.scale.setScalar(.86+focus*.18);o.children.forEach(c=>{if(c.material?.emissiveIntensity!==undefined)c.material.emissiveIntensity=.12+focus*.45})});
-  portals.forEach((p,i)=>{p.rotation.z=progress*.18+i*.12;p.material.opacity=.15+.18*(.5+.5*Math.sin(progress*5+i))});
-  renderer.render(scene,camera);
-  if(!reduced.matches)raf=requestAnimationFrame(frame);
- }
- async function start(){
-  try{
-   const [T,envMod]=await Promise.all([
-    import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js'),
-    import('https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/environments/RoomEnvironment.js')
-   ]);THREE=T;
-   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:innerWidth>650,powerPreference:'high-performance'});
-   renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<600?1.35:1.8));
-   renderer.setSize(stage.clientWidth,stage.clientHeight,false);
-   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-   scene=new THREE.Scene();scene.background=new THREE.Color(0x090b0d);scene.fog=new THREE.FogExp2(0x090b0d,.022);
-   camera=new THREE.PerspectiveCamera(37,stage.clientWidth/stage.clientHeight,.1,100);camera.position.z=8;
-   const pmrem=new THREE.PMREMGenerator(renderer);const env=new envMod.RoomEnvironment();scene.environment=pmrem.fromScene(env,.04).texture;env.dispose();pmrem.dispose();
-   scene.add(new THREE.HemisphereLight(0xd9d2c6,0x17191d,1.2));
-   const key=new THREE.SpotLight(0xffc080,180,55,Math.PI/5,.55,1.4);key.position.set(-4,7,7);key.target.position.set(0,0,-14);scene.add(key,key.target);
-   const rim=new THREE.PointLight(0x8babb0,55,35);rim.position.set(5,-3,-18);scene.add(rim);
-   const warm=new THREE.PointLight(0xd98242,48,32);warm.position.set(-4,1,-26);scene.add(warm);
-   const gold=new THREE.MeshStandardMaterial({color:0xc9874e,metalness:.92,roughness:.22,envMapIntensity:1.3});
-   const silver=new THREE.MeshStandardMaterial({color:0xbfc2c0,metalness:.95,roughness:.18,envMapIntensity:1.4});
-   const dark=new THREE.MeshStandardMaterial({color:0x30363a,metalness:.82,roughness:.3,envMapIntensity:1.2});
-   CONTENT.forEach((item,i)=>{
-    const group=new THREE.Group();group.position.set(i%2===0?1.25:-1.25,0,-2-i*8);
-    const shell=new THREE.Group();group.add(shell);
-    let geo;
-    if(item.kind==='ledger'){geo=new THREE.BoxGeometry(2.15,2.8,.34,5,5,1);const spine=new THREE.Mesh(new THREE.BoxGeometry(.12,2.8,.39),gold);spine.position.x=-1.03;shell.add(spine);for(let k=0;k<5;k++){const line=new THREE.Mesh(new THREE.BoxGeometry(1.2,.018,.012),silver);line.position.set(.08,.8-k*.34,.19);shell.add(line)}}
-    else if(item.kind==='lens'){geo=new THREE.TorusGeometry(1.05,.25,24,96);const inner=new THREE.Mesh(new THREE.TorusGeometry(.62,.055,12,80),gold);inner.position.z=.08;shell.add(inner);const glass=new THREE.Mesh(new THREE.CircleGeometry(.56,64),new THREE.MeshPhysicalMaterial({color:0x78949a,metalness:.25,roughness:.08,transmission:.65,thickness:.4,transparent:true,opacity:.7}));glass.position.z=-.02;shell.add(glass)}
-    else if(item.kind==='flow'){geo=new THREE.TorusKnotGeometry(.9,.27,160,24,2,3);const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.45,.035,8,96),gold);orbit.rotation.x=.7;shell.add(orbit)}
-    else {geo=new THREE.OctahedronGeometry(1.45,1);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.8,.035,8,100),gold);ring.rotation.y=.8;shell.add(ring)}
-    const mat=i===1?silver:(i===2?dark:gold);const object=new THREE.Mesh(geo,mat);shell.add(object);object.rotation.z=.16;
-    const wire=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xf4c18d,wireframe:true,transparent:true,opacity:.055}));wire.scale.setScalar(1.012);shell.add(wire);
-    group.userData.focus=shell;rigs.push(group);scene.add(group);
-   });
-   // Repeating architectural hoops make each transition feel like travelling through a real space.
-   for(let i=0;i<5;i++){const hoop=new THREE.Mesh(new THREE.TorusGeometry(3.5,.018,8,120),new THREE.MeshBasicMaterial({color:0xc28a58,transparent:true,opacity:.22}));hoop.position.set(0,0,-4-i*8);hoop.scale.y=.72;scene.add(hoop);portals.push(hoop)}
-   // Fine suspended dust and long perspective rails.
-   const positions=[];for(let i=0;i<1100;i++)positions.push((Math.random()-.5)*15,(Math.random()-.5)*9,-Math.random()*42);
-   const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));scene.add(new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xb6a18b,size:.018,transparent:true,opacity:.55,sizeAttenuation:true})));
-   const railMat=new THREE.MeshBasicMaterial({color:0x5d5144,transparent:true,opacity:.24});
-   for(let x of [-5.8,5.8]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,44),railMat);rail.position.set(x,0,-18);scene.add(rail)}
-   resize();stage.classList.remove('is-plain');setBeat(progressFromScroll());
-   if(visible){last=performance.now();if(!reduced.matches)raf=requestAnimationFrame(frame);else{progress=Math.round(progressFromScroll()*(count-1))/(count-1);setBeat(progress);frame(performance.now())}}
-  }catch(error){console.warn('Immersive 3D unavailable; showing the complete HTML experience.',error);plain()}
- }
- const watcher=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&renderer&&!reduced.matches&&!raf){fresh=true;last=performance.now();raf=requestAnimationFrame(frame)}else if(visible&&!renderer)start();else if(!visible&&raf){cancelAnimationFrame(raf);raf=0}});
- watcher.observe(wrap);
- addEventListener('resize',resize,{passive:true});
- addEventListener('scroll',()=>{if(!renderer||reduced.matches)setBeat(progressFromScroll())},{passive:true});
- reduced.addEventListener?.('change',()=>{if(raf){cancelAnimationFrame(raf);raf=0}if(visible&&renderer){if(reduced.matches){progress=Math.round(progressFromScroll()*(count-1))/(count-1);setBeat(progress);frame(performance.now())}else{fresh=true;last=performance.now();raf=requestAnimationFrame(frame)}}});
- setBeat(progressFromScroll());
-}
-</script>\n</body>
+  <main id="top">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero__aura" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Gurugram, India · K.R. Mangalam University</p>
+          <h1 class="hero__title" aria-label="Aman Kumar">
+            <span class="line"><span class="word">Aman</span></span>
+            <span class="line"><span class="word">Kumar</span></span>
+          </h1>
+          <p class="hero__role">
+            <span id="role-text">B.Tech AI Student</span>
+            <span class="hero__role-cursor" aria-hidden="true"></span>
+          </p>
+          <p class="hero__lead">
+            First-year B.Tech Artificial Intelligence student crafting practical AI-powered products, responsive 3D web interfaces, and reliable developer tools.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary magnetic" href="#work">Explore Selected Work ↗</a>
+            <a class="btn btn--ghost magnetic" href="https://github.com/amxn00" target="_blank" rel="noopener">GitHub Profile</a>
+          </div>
+          <div class="hero__meta">
+            <div>
+              <div class="hero__stat-val">08+</div>
+              <div class="hero__stat-label">Public Repos</div>
+            </div>
+            <div>
+              <div class="hero__stat-val">03</div>
+              <div class="hero__stat-label">Live Web Apps</div>
+            </div>
+            <div>
+              <div class="hero__stat-val">AI + 3D</div>
+              <div class="hero__stat-label">Core Focus</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage" aria-hidden="true">
+          <canvas id="hero-3d" class="hero__3d-canvas"></canvas>
+          <div class="hero__hud hero__hud--top">
+            <span class="hero__hud-dot"></span>
+            <span>WebGL Kinetic Core</span>
+          </div>
+          <div class="hero__hud hero__hud--bottom">
+            <span>Move pointer to orbit</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kinetic Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Artificial Intelligence</span><span class="marquee__sep">✦</span>
+        <span>Three.js &amp; WebGL</span><span class="marquee__sep">✦</span>
+        <span>React &amp; TypeScript</span><span class="marquee__sep">✦</span>
+        <span>Python Systems</span><span class="marquee__sep">✦</span>
+        <span>RAG &amp; AI Agents</span><span class="marquee__sep">✦</span>
+        <span>Product Design</span><span class="marquee__sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Sticky 3D Scroll Odyssey -->
+    <section class="odyssey" id="odyssey" aria-label="Interactive 3D project showcase">
+      <div class="odyssey__stage">
+        <canvas class="odyssey__canvas" aria-hidden="true"></canvas>
+        <div class="odyssey__topline">
+          <span>Interactive 3D Archive</span>
+          <span>Scroll to navigate ↓</span>
+        </div>
+
+        <div class="odyssey__copy">
+          <article class="odyssey__beat is-active">
+            <p class="odyssey__kicker">01 / Hackathon Prototype</p>
+            <h2>Make everyday<br><em>business smarter.</em></h2>
+            <p>ShopLedger AI turns paper bills, stock logs, and customer udhaar into a searchable, AI-assisted workflow for local shopkeepers.</p>
+            <a class="odyssey__link" href="#work">Inspect Case Study ↗</a>
+          </article>
+
+          <article class="odyssey__beat">
+            <p class="odyssey__kicker">02 / Developer Intelligence</p>
+            <h2>See your code<br><em>more clearly.</em></h2>
+            <p>RepoLens analyzes public GitHub signals, explains portfolio-readiness scores transparently, and exports actionable reports.</p>
+            <a class="odyssey__link" href="https://amxn00-repolens.lovable.app" target="_blank" rel="noopener">Launch RepoLens ↗</a>
+          </article>
+
+          <article class="odyssey__beat">
+            <p class="odyssey__kicker">03 / Cinematic 3D Focus</p>
+            <h2>Deep focus,<br><em>sculpted in 3D.</em></h2>
+            <p>FocusForge pairs a Three.js ambient sculpture with Firebase Google sign-in, Pomodoro cycles, and local-first task planning.</p>
+            <a class="odyssey__link" href="https://amxn00.github.io/FocusForge/" target="_blank" rel="noopener">Launch FocusForge ↗</a>
+          </article>
+
+          <article class="odyssey__beat">
+            <p class="odyssey__kicker">04 / Systems Thinking</p>
+            <h2>Built for the<br><em>real world.</em></h2>
+            <p>OrderOps explores order failures, cancellation rules, and idempotent refund reconciliation in Python with synthetic fixtures.</p>
+            <a class="odyssey__link" href="https://github.com/amxn00/OrderOps-Open-Source-Evaluation" target="_blank" rel="noopener">View Repository ↗</a>
+          </article>
+        </div>
+
+        <div class="odyssey__footer">
+          <div class="odyssey__progress-wrap">
+            <span class="odyssey__current">01</span>
+            <span class="odyssey__progress"><i></i></span>
+            <span>04</span>
+          </div>
+          <span>Real-time Three.js WebGL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="section__kicker">Selected Work</p>
+            <h2 class="section__title">Projects &amp; Experiments</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" type="button" data-filter="all">All (7)</button>
+            <button class="filter-btn" type="button" data-filter="ai">AI &amp; Systems</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend &amp; 3D</button>
+            <button class="filter-btn" type="button" data-filter="productivity">Productivity</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- Featured 1: FocusForge -->
+          <article class="project-card project-card--featured reveal" data-category="frontend productivity">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">01 // FEATURED</span>
+                <span class="project-card__badge">3D Web App</span>
+              </div>
+              <h3>FocusForge</h3>
+              <p>A student-first study planner and focus companion featuring a cinematic Three.js focus sculpture, Firebase Google sign-in, Pomodoro timer cycles, and weekly focus-minute insights.</p>
+              <div class="project-card__tags">
+                <span>Three.js</span>
+                <span>Firebase Auth</span>
+                <span>JavaScript</span>
+                <span>LocalStorage</span>
+              </div>
+              <div class="project-card__links">
+                <a class="link-pill link-pill--live magnetic" href="https://amxn00.github.io/FocusForge/" target="_blank" rel="noopener">Live App ↗</a>
+                <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/FocusForge" target="_blank" rel="noopener">Source Code</a>
+              </div>
+            </div>
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span></span><span></span><span></span>
+                <small>focusforge // session</small>
+              </div>
+              <div class="project-preview__row"><span>Focus Timer</span><strong>25:00 ACTIVE</strong></div>
+              <div class="project-preview__row"><span>3D WebGL Sculpture</span><strong>60 FPS</strong></div>
+              <div class="project-preview__row"><span>Auth &amp; Persistence</span><strong>FIREBASE + LOCAL</strong></div>
+            </div>
+          </article>
+
+          <!-- Featured 2: RepoLens -->
+          <article class="project-card project-card--featured reveal" data-category="ai frontend">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">02 // DEVELOPER TOOL</span>
+                <span class="project-card__badge">TypeScript</span>
+              </div>
+              <h3>RepoLens</h3>
+              <p>A public GitHub portfolio analyzer for students and early-career developers. Reviews profile and repository signals, explains a transparent readiness score, and exports JSON/CSV reports.</p>
+              <div class="project-card__tags">
+                <span>React 19</span>
+                <span>TypeScript</span>
+                <span>TanStack Start</span>
+                <span>GitHub API</span>
+              </div>
+              <div class="project-card__links">
+                <a class="link-pill link-pill--live magnetic" href="https://amxn00-repolens.lovable.app" target="_blank" rel="noopener">Try Live Demo ↗</a>
+                <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/repolens" target="_blank" rel="noopener">Source Code</a>
+              </div>
+            </div>
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span></span><span></span><span></span>
+                <small>repolens // audit</small>
+              </div>
+              <div class="project-preview__row"><span>Profile Signals</span><strong>PUBLIC API</strong></div>
+              <div class="project-preview__row"><span>Category Scoring</span><strong>TRANSPARENT</strong></div>
+              <div class="project-preview__row"><span>Report Export</span><strong>JSON / CSV</strong></div>
+            </div>
+          </article>
+
+          <!-- 3: ClipVault -->
+          <article class="project-card reveal" data-category="frontend productivity">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">03</span>
+                <span class="project-card__badge">Live on Vercel</span>
+              </div>
+              <h3>ClipVault</h3>
+              <p>Responsive, local-first bookmark and resource manager. Organize links into custom collections with tags, instant search, grid/list views, and GitHub Actions CI smoke tests.</p>
+              <div class="project-card__tags">
+                <span>HTML / CSS</span>
+                <span>Vanilla JS</span>
+                <span>Node Test Runner</span>
+              </div>
+            </div>
+            <div class="project-card__links">
+              <a class="link-pill link-pill--live magnetic" href="https://clipvault-black.vercel.app" target="_blank" rel="noopener">Live App ↗</a>
+              <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/ClipVault" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </article>
+
+          <!-- 4: WeatherSpace -->
+          <article class="project-card reveal" data-category="frontend">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">04</span>
+                <span class="project-card__badge">Editorial UI</span>
+              </div>
+              <h3>WeatherSpace</h3>
+              <p>Location-aware weather dashboard powered by Open-Meteo APIs. Features 24-hour outlook, 7-day forecasts, European AQI, UV index, daylight progress, and city autocomplete.</p>
+              <div class="project-card__tags">
+                <span>Open-Meteo API</span>
+                <span>CSS Architecture</span>
+                <span>CI Tested</span>
+              </div>
+            </div>
+            <div class="project-card__links">
+              <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/weatherSpace" target="_blank" rel="noopener">View Repository ↗</a>
+            </div>
+          </article>
+
+          <!-- 5: TaskFlow -->
+          <article class="project-card reveal" data-category="productivity frontend">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">05</span>
+                <span class="project-card__badge">React + TS</span>
+              </div>
+              <h3>TaskFlow</h3>
+              <p>Calm, local-first task manager with Today/Upcoming/Completed views, resilient schema-validated storage, and standards-based <code>.ics</code> export for Google Calendar.</p>
+              <div class="project-card__tags">
+                <span>React</span>
+                <span>TypeScript</span>
+                <span>Vitest</span>
+                <span>iCalendar (.ics)</span>
+              </div>
+            </div>
+            <div class="project-card__links">
+              <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/TaskFlow" target="_blank" rel="noopener">View Repository ↗</a>
+            </div>
+          </article>
+
+          <!-- 6: OrderOps -->
+          <article class="project-card reveal" data-category="ai">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">06</span>
+                <span class="project-card__badge">Python</span>
+              </div>
+              <h3>OrderOps</h3>
+              <p>Open-source evaluation service focused on order failure handling, cancellation rules, idempotency, and refund reconciliation using synthetic food-delivery workflows.</p>
+              <div class="project-card__tags">
+                <span>Python</span>
+                <span>Pytest</span>
+                <span>Reconciliation</span>
+              </div>
+            </div>
+            <div class="project-card__links">
+              <a class="link-pill link-pill--code magnetic" href="https://github.com/amxn00/OrderOps-Open-Source-Evaluation" target="_blank" rel="noopener">View Repository ↗</a>
+            </div>
+          </article>
+
+          <!-- 7: ShopLedger AI -->
+          <article class="project-card reveal" data-category="ai">
+            <div>
+              <div class="project-card__top">
+                <span class="project-card__idx">07</span>
+                <span class="project-card__badge">Hackathon</span>
+              </div>
+              <h3>ShopLedger AI</h3>
+              <p>Team hackathon prototype helping local shopkeepers capture bills, track inventory, and query customer credit (udhaar) through an AI-assisted conversational interface.</p>
+              <div class="project-card__tags">
+                <span>AI Assistant</span>
+                <span>Information Retrieval</span>
+                <span>Product Prototype</span>
+              </div>
+            </div>
+            <div class="project-card__links">
+              <span class="project-card__badge">Presented to Hackathon Judges</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities & Education -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="section__kicker">Background</p>
+            <h2 class="section__title">Capabilities &amp; Journey</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3 class="panel__title">Technical Stack &amp; Focus</h3>
+            <div class="skill-groups">
+              <div>
+                <p class="skill-group__label">AI &amp; Engineering</p>
+                <div class="skill-pills">
+                  <span>Python</span>
+                  <span>AI Agents</span>
+                  <span>RAG &amp; Semantic Search</span>
+                  <span>Prompt Engineering</span>
+                </div>
+              </div>
+              <div>
+                <p class="skill-group__label">Frontend &amp; 3D</p>
+                <div class="skill-pills">
+                  <span>React &amp; TypeScript</span>
+                  <span>Three.js / WebGL</span>
+                  <span>JavaScript (ES6+)</span>
+                  <span>Responsive UI &amp; CSS</span>
+                </div>
+              </div>
+              <div>
+                <p class="skill-group__label">Workflow &amp; Quality</p>
+                <div class="skill-pills">
+                  <span>Git &amp; GitHub Actions</span>
+                  <span>Vitest / Node Tests</span>
+                  <span>Firebase Auth</span>
+                  <span>Product Design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <h3 class="panel__title">Education &amp; Milestones</h3>
+            <div class="timeline">
+              <div class="timeline__item">
+                <h4>B.Tech, Artificial Intelligence</h4>
+                <p>K.R. Mangalam University · 2026 – 2030 (Expected)</p>
+              </div>
+              <div class="timeline__item">
+                <h4>Advanced AI / ML Specialization</h4>
+                <p>Hands-on coursework &amp; agent experimentation · 2026</p>
+              </div>
+              <div class="timeline__item">
+                <h4>Class XII</h4>
+                <p>Railway School, Sini · 2026</p>
+              </div>
+              <div class="timeline__item">
+                <h4>Class X</h4>
+                <p>Chinmaya Vidyalaya, Jamshedpur</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__cta reveal">
+        <p class="section__kicker">Available for Internships</p>
+        <h2>Let’s build something remarkable.</h2>
+        <p>
+          Open to remote and on-site internships in AI/ML, frontend engineering, and full-stack product development. Based in Gurugram, India.
+        </p>
+        <div class="footer__actions">
+          <button class="btn btn--primary magnetic" id="copy-email" type="button" data-email="aamnku1t077b@gmail.com">
+            Copy Email (aamnku1t077b@gmail.com)
+          </button>
+          <a class="btn btn--ghost magnetic" href="https://linkedin.com/in/amankumar05102007" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn--ghost magnetic" href="https://github.com/amxn00" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026–2027 Aman Kumar (amxn00)</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
 </html>
