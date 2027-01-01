@@ -496,7 +496,8 @@ export async function initOdyssey3D(wrap) {
 
     kinds.forEach((kind, i) => {
       const group = new THREE.Group();
-      group.position.set(i % 2 === 0 ? 1.35 : -1.35, 0, -2 - i * 8);
+      const xOffset = window.innerWidth > 820 ? 1.55 : 0;
+      group.position.set(xOffset, window.innerWidth > 820 ? 0 : 0.65, -2 - i * 8);
       const shell = new THREE.Group();
       group.add(shell);
 
